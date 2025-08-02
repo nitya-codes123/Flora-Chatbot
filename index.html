@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flora 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <div class="header-left">Flora🌷</div>
+    <div class="header-center">🌸Welcome to Flora Shop🌸</div>
+    <div class="header-right">
+      <a href="#"><img src="https://img.icons8.com/material-outlined/24/000000/user.png"/></a>
+      <input type="text" id="search-bar" placeholder="Search flowers..." />
+      <a href="#" onclick="toggleCart()"><img src="https://img.icons8.com/material-outlined/24/000000/shopping-cart--v1.png"/></a>
+    </div>
+  </header>
+
+  <nav>
+    <button onclick="filterCategory('collection')">Shop by Collections</button>
+    <button onclick="filterCategory('occasion')">Shop by Occasions</button>
+    <button onclick="filterCategory('decor')">Floral Decor</button>
+    <select onchange="chooseCity(this)">
+      <option value="">Choose Your City</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Kanpur">Kanpur</option>
+      <option value="Prayagraj">Prayagraj</option>
+      <option value="Lucknow">Lucknow</option>
+    </select>
+    <a href="#about">About</a>
+  </nav>
+
+  <section class="collection-section">
+    <h2>New Collection</h2>
+    <div class="product-grid" id="product-grid">
+      <!-- Each product -->
+      <div class="product" data-category="collection">
+        <img src="https://theflowercompany.in/cdn/shop/products/Roses-Bunch_400x.jpg?v=1571737876" alt="Roses">
+        <h3>Roses</h3>
+        <p>Rs. 2,500</p>
+        <button onclick="addToCart('Roses', 2500)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="collection">
+        <img src="https://theflowercompany.in/cdn/shop/files/StardustClassicRonde_600x.jpg?v=1683394579" alt="Stardust">
+        <h3>Stardust – Classic Ronde</h3>
+        <p>Rs. 3,200</p>
+        <button onclick="addToCart('Stardust', 3200)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="occasion">
+        <img src="https://theflowercompany.in/cdn/shop/products/thewildorange_inabunch_400x.jpg?v=1634893415" alt="Wild Orange">
+        <h3>The Wild Orange</h3>
+        <p>Rs. 4,000</p>
+        <button onclick="addToCart('The Wild Orange', 4000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="decor">
+        <img src="https://theflowercompany.in/cdn/shop/products/Classic-Bunch_400x.jpg?v=1571737877" alt="Classic Bunch">
+        <h3>Classic Bunch</h3>
+        <p>Rs. 2,500</p>
+        <button onclick="addToCart('Classic Bunch', 2500)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="collection">
+        <img src="https://theflowercompany.in/cdn/shop/products/classicmix-bunch_400x.jpg?v=1636530961" alt="Classic Mix">
+        <h3>Classic Mix</h3>
+        <p>Rs. 4,000</p>
+        <button onclick="addToCart('Classic Mix', 4000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="occasion">
+        <img src="https://theflowercompany.in/cdn/shop/products/Classic-Valentine-Bunch_400x.jpg?v=1571737876" alt="Red Roses Bunch">
+        <h3>Red Roses Bunch</h3>
+        <p>Rs. 3,000</p>
+        <button onclick="addToCart('Red Roses Bunch', 3000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="occasion">
+        <img src="https://assets.winni.in/product/primary/2023/1/82313.jpeg?dpr=1&w=500" alt="8 Pink Roses">
+        <h3>8 Pink Roses</h3>
+        <p>Rs. 2,000</p>
+        <button onclick="addToCart('8 Pink Roses', 2000)">Add to Cart</button>
+      </div>
+      <div class="product" data-category="decor">
+        <img src="https://res.cloudinary.com/interflora/f_auto,q_auto,t_pnopt12prodlp/products/p-white-memoir-420559-m.jpg" alt="White Memoir">
+        <h3>White Memoir</h3>
+        <p>Rs. 2,800</p>
+        <button onclick="addToCart('White Memoir', 2800)">Add to Cart</button>
+      </div>
+   <div class="product" data-category="decor">
+        <img src="https://res.cloudinary.com/interflora/f_auto,q_auto,t_pnopt7prodlp/products/p-the-loyal-blue-420527-m.jpg" alt="The-loyal-blue">
+        <h3>The-loyal-blue</h3>
+        <p>Rs. 3500</p>
+        <button onclick="addToCart('The-loyal-blue', 3500)">Add to Cart</button>
+      </div>
+<div class="product" data-category="decor">
+        <img src="https://theflowercompany.in/cdn/shop/files/Hydrangeas-bunch_600x.jpg?v=1683402970" alt="Hydrangeas">
+        <h3>Hydrangeas</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Hydrangeas', 4800)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>🌸 About Flora Shop🌸</h2>
+<p style="font-size: 24px; margin: 0;">Welcome to Flora</p>
+<p style="font-size: 16px; margin: 0;">
+  Where petals bloom and hearts align,<br>
+  A floral touch, pure and divine. 🌷💫
+</p>
+
+  </section>
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "228c3a79-5da7-4131-be65-f53b0983675e", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "5e28539d-6a6a-4707-961d-53d61709e5e5", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+<section id="contact" style="text-align:center; padding: 20px; background-color: #f7f7f7;">
+  <h2>Contact Us</h2>
+  <p>Connect with us on social media 🌐</p>
+  <div style="font-size: 24px;">
+    <a href="https://facebook.com" target="_blank" style="margin: 0 10px; color: #3b5998;">
+      <i class="fab fa-facebook"></i>
+    </a>
+    <a href="https://instagram.com" target="_blank" style="margin: 0 10px; color: #E1306C;">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://twitter.com" target="_blank" style="margin: 0 10px; color: #1DA1F2;">
+      <i class="fab fa-twitter"></i>
+    </a>
+    <a href="mailto:contact@flora.com" style="margin: 0 10px; color: #333;">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</section>
+<!-- Cart Modal -->
+<div id="cart-modal" style="display: none; position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: white; padding: 20px; border: 1px solid #ccc; z-index: 1000;">
+  <h2>Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p id="total">Total: Rs. 0</p>
+  <button id="checkout-btn" onclick="checkout()" style="display:none;">Proceed to Checkout</button>
+  <button onclick="toggleCart()">Close Cart</button>
+
+ <form id="order-form" style="display:none; margin-top: 20px;" onsubmit="submitOrder(event)">
+  <h3>Customer Details</h3>
+  <label for="customerName">Name:</label><br>
+  <input type="text" id="customerName" required><br><br>
+  <label for="customerEmail">Email:</label><br>
+  <input type="email" id="customerEmail" required><br><br>
+  <label for="customerPhone">Phone:</label><br>
+  <input type="tel" id="customerPhone" required><br><br>
+  <button type="submit">Place Order</button>
+</form>
+
+</div>
+
+
+
+</body>
+</html>
